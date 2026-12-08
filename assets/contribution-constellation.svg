@@ -23,7 +23,7 @@
       .twinkle { animation: none; }
     }
   </style>
-  <text x="0" y="23.8" font-size="21.4" fill="#7f8bab">2026 &#183; 104 contributions</text>
+  <text x="0" y="23.8" font-size="21.4" fill="#7f8bab">2026 &#183; 106 contributions</text>
   <g transform="translate(0, 44)" clip-path="url(#constellationFrame)">
     <rect x="0" y="0" width="1332" height="340" fill="url(#sky)"/>
     <text x="30.0" y="24.0" font-size="14.3" fill="#5b6b7f">Jan</text>
@@ -136,5 +136,6 @@
   <circle cx="699.7" cy="320.1" r="1.9" fill="rgba(168, 205, 252,0.85)"/>
   <circle cx="730.8" cy="76.2" r="2.6" fill="rgba(185, 213, 247,0.85)"/>
   <circle cx="730.5" cy="120.1" r="1.9" fill="rgba(168, 205, 252,0.85)"/>
+  <circle cx="1187.6" cy="158.6" r="2.3" fill="rgba(176, 209, 249,0.85)"/>
   </g>
 </svg>
