@@ -9,6 +9,7 @@ on:
     paths:
       - .github/workflows/contribution-constellation.yml
       - scripts/generate-contribution-constellation.mjs
+      - data/ibm-contributions.json
 
 permissions:
   contents: write
