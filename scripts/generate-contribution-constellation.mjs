@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 const USERNAME = process.env.GH_USERNAME || 'hia-aggrawal'
 const YEAR = new Date().getUTCFullYear()
@@ -40,6 +40,14 @@ async function fetchContributionDays(username, year) {
     days.push({ date: new Date(d), count: byDate.get(iso) || 0, dow: d.getUTCDay() })
   }
   return days
+}
+
+// github.ibm.com contributions, which GitHub Actions can't reach: kept up to date by
+// running scripts/sync-ibm-contributions.mjs locally and committing its output.
+function loadIbmDays(path = 'data/ibm-contributions.json') {
+  if (!existsSync(path)) return new Map()
+  const { days = {} } = JSON.parse(readFileSync(path, 'utf8'))
+  return new Map(Object.entries(days))
 }
 
 function layoutColumns(days) {
@@ -237,6 +245,10 @@ function renderSvg({ stars, weeks, cols, links, total, year }) {
 }
 
 const days = await fetchContributionDays(USERNAME, YEAR)
+const githubTotal = days.reduce((sum, d) => sum + d.count, 0)
+const ibmDays = loadIbmDays()
+for (const day of days) day.count += ibmDays.get(day.date.toISOString().slice(0, 10)) || 0
+
 const { stars, weeks, cols } = buildStars(days)
 const maxDist = Math.max(CELL_W, CELL_H) * 2.3
 const links = buildLinks(stars, maxDist, K_NEAREST)
@@ -246,4 +258,7 @@ const svg = renderSvg({ stars, weeks, cols, links, total, year: YEAR })
 
 mkdirSync('assets', { recursive: true })
 writeFileSync('assets/contribution-constellation.svg', svg)
-console.log(`Wrote assets/contribution-constellation.svg (${total} contributions in ${YEAR})`)
+console.log(
+  `Wrote assets/contribution-constellation.svg (${total} contributions in ${YEAR}: ` +
+    `${githubTotal} github.com + ${total - githubTotal} github.ibm.com)`
+)
